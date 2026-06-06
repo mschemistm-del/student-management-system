@@ -1,0 +1,93 @@
+
+public class Main {
+
+    static Scanner scanner = new Scanner(System.in);
+    static StudentServiceImpl studentService = new StudentServiceImpl();
+    static TeacherServiceImpl teacherService = new TeacherServiceImpl();
+    static CourseServiceImpl courseService = new CourseServiceImpl();
+
+    public static void main(String[] args) {
+        System.out.println("=== Öğrenci Yönetim Sistemi ===");
+
+        boolean running = true;
+        while (running) {
+            System.out.println("1- Login");
+            System.out.println("2- Exit");
+            int choice = scanner.nextInt();
+
+            switch (choice) {
+                case 1 -> login();
+                case 2 -> running = false;
+            }
+        }
+    }
+}
+public static void login() {
+    System.out.print("Email: ");
+    String email = scanner.next();
+    System.out.print("Password: ");
+    String password = scanner.next();
+
+    // Admin kontrolü
+    if (email.equals("admin@school.com") && password.equals("12345")) {
+        System.out.println("Welcome Admin!");
+        adminMenu();
+    } else {
+        System.out.println("Invalid credentials!");
+    }
+}
+public static void addStudent() {
+    System.out.print("ID: ");
+    long id = scanner.nextLong();
+    System.out.print("First Name: ");
+    String firstName = scanner.next();
+    System.out.print("Last Name: ");
+    String lastName = scanner.next();
+    System.out.print("Email: ");
+    String email = scanner.next();
+    System.out.print("Password: ");
+    String password = scanner.next();
+    System.out.print("Student Number: ");
+    String studentNumber = scanner.next();
+
+    Student student = new Student(id, firstName, lastName, email, password, Role.STUDENT, studentNumber);
+    studentService.addStudent(student);
+    System.out.println("Öğrenci eklendi!");
+}
+
+public static void updateStudent() {
+    System.out.print("Güncellenecek öğrencinin ID: ");
+    long id = scanner.nextLong();
+    System.out.print("First Name: ");
+    String firstName = scanner.next();
+    System.out.print("Last Name: ");
+    String lastName = scanner.next();
+    System.out.print("Email: ");
+    String email = scanner.next();
+    System.out.print("Password: ");
+    String password = scanner.next();
+    System.out.print("Student Number: ");
+    String studentNumber = scanner.next();
+
+    Student student = new Student(id, firstName, lastName, email, password, Role.STUDENT, studentNumber);
+    studentService.updateStudent(student);
+    System.out.println("Öğrenci güncellendi!");
+public static void deleteStudent() {
+    System.out.print("Silinecek öğrencinin ID: ");
+    long id = scanner.nextLong();
+    studentService.deleteStudent(id);
+    System.out.println("Öğrenci silindi!");
+}
+public static void listStudents() {
+    List<Student> students = studentService.findAll();
+    if (students.isEmpty()) {
+        System.out.println("Kayıtlı öğrenci yok!");
+    } else {
+        for (Student s : students) {
+            System.out.println(s.getId() + " - " +
+                             s.getFirstName() + " " +
+                             s.getLastName() + " - " +
+                             s.getStudentNumber());
+        }
+    }
+}

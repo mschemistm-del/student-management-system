@@ -1,0 +1,3 @@
+bir metod yaz(createFullName)
+J03_FullNmane class adı
+createFullName("first Name","last Name")
